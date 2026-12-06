@@ -5,3 +5,13 @@ node_modules/
 # Backup files
 *.backup.json
 scripts/*.backup.js
+# Hasil build
+dist/
+
+# Cadangan dan percobaan lama
+*.backup
+*.bak
+*.sebelum-*
+*.sebelum_*
+package-sebelum-*.json
+*.gagal-susun.js
