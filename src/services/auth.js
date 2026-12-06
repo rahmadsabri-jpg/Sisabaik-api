@@ -1,5 +1,4 @@
 import bcrypt from "bcryptjs";
-16
 import { randomBytes } from "node:crypto";
 import * as akun from "../repositories/pengguna.js";
 import { authConfig } from "../config/auth.js";

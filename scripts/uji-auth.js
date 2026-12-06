@@ -156,7 +156,7 @@ sesi.accessToken);
  const id = buat.body.data.id;
  assert.equal(buat.body.data.penyediaId, rina.pengguna.penyediaId);
  status(
- await api(`/api/penawaran/${id}`, "PUT", payload, budi.accessToken),
+ await api(`/api/penawaran/${id}`, "PUT", { ...payload, versi: buat.body.data.versi }, budi.accessToken),
  404,
  );
  status(
@@ -237,11 +237,13 @@ sesi.accessToken);
  assert.ok(
  own.body.data.every((p) => p.penyediaId === budi.pengguna.penyediaId),
  );
- status(
+ const penawaranTerbaru = await api(`/api/penawaran/${id}`);
+status(penawaranTerbaru, 200);
+status(
  await api(
  `/api/penawaran/${id}`,
  "PUT",
- { ...payload, stok: 4, hargaPenawaran: 6000 },
+ { ...payload, versi: penawaranTerbaru.body.data.versi, stok: 4, hargaPenawaran: 6000 },
  rina.accessToken,
  ),
  200,

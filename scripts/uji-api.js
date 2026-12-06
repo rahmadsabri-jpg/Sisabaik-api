@@ -191,8 +191,11 @@ async function main() {
   assert.equal(typeof idPenawaran, "string");
 
   const path = `/api/penawaran/${idPenawaran}`;
-  const updated = { ...payload, nama: `${marker} diperbarui` };
-
+  const updated = {
+  ...payload,
+  versi: dibuat.body.data.versi,
+  nama: `${marker} diperbarui`,
+};
   const diubah = (
     await request("PUT", path, updated, 200, tokenPenyedia)
   ).body.data;
@@ -381,8 +384,9 @@ assert.equal(habis.status, "habis");
   await request(
     "PUT",
     `/api/penawaran/${a.id}`,
-    {
+       {
       ...payload,
+      versi: habis.versi,
       hargaNormal: 20000,
       hargaPenawaran: 8000,
       stok: 0,
