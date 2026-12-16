@@ -15,3 +15,15 @@ dist/
 *.sebelum_*
 package-sebelum-*.json
 *.gagal-susun.js
+# Frontend dependencies and build
+frontend/node_modules/
+frontend/dist/
+
+# Environment files
+.env.*
+!.env.example
+!.env.cloud.example
+!.env.production-local.example
+
+# Database backups
+backups/

@@ -1,30 +1,35 @@
 {
  "name": "sisabaik-api",
-  "version": "1.3.1",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "node --env-file=.env --watch server.js",
-    "start": "node --env-file=.env server.js",
-    "db:check": "node --env-file=.env scripts/check-db.js",
-    "db:order": "node --env-file=.env scripts/create-order.js",
-    "api:test:chapter7": "node --env-file=.env scripts/uji-api.js",
-    "auth:test": "node --env-file=.env scripts/uji-auth.js",
-    "penyedia:verifikasi": "node --env-file=.env scripts/verifikasi-penyedia.js",
-        "workflow:test": "node --env-file=.env scripts/uji-alur-transaksi.js",
-    "build": "npm --prefix frontend run build",
-    "start:local": "node --env-file=.env -e \"process.env.NODE_ENV='production'; import('./server.js')\""
-  },
-  "engines": {
-    "node": ">=22"
-  },
-  "dependencies": {
-    "bcryptjs": "3.0.3",
-    "express": "5.1.0",
-    "express-rate-limit": "8.7.3",
-    "helmet": "8.1.0",
-    "jsonwebtoken": "9.0.3",
-    "pg": "8.16.3",
-    "sharp": "0.35.5"
-  }
+ "version": "1.6.0",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "dev": "node --env-file=.env --watch server.js",
+  "start": "node server.js",
+  "db:check": "node --env-file=.env scripts/check-db.js",
+  "db:order": "node --env-file=.env scripts/create-order.js",
+  "api:test:chapter7": "node --env-file=.env scripts/uji-api.js",
+  "auth:test": "node --env-file=.env scripts/uji-auth.js",
+  "penyedia:verifikasi": "node --env-file=.env scripts/verifikasi-penyedia.js",
+  "workflow:test": "node --env-file=.env scripts/uji-alur-transaksi.js",
+  "build": "npm --prefix frontend run build",
+  "start:local": "node --env-file=.env scripts/jalankan-lokal.js",
+  "deploy:test": "node scripts/uji-deployment.js",
+  "db:init:cloud": "node --env-file=.env.cloud scripts/inisialisasi-aplikasi.js --cloud",
+  "db:migrate": "node --env-file=.env scripts/migrasi-aplikasi.js",
+  "db:migrate:cloud": "node --env-file=.env.cloud scripts/migrasi-aplikasi.js --cloud",
+  "penyedia:verifikasi:cloud": "node --env-file=.env.cloud scripts/verifikasi-penyedia.js --cloud"
+ },
+ "engines": {
+  "node": ">=22"
+ },
+ "dependencies": {
+  "bcryptjs": "3.0.3",
+  "express": "5.1.0",
+  "express-rate-limit": "8.7.3",
+  "helmet": "8.1.0",
+  "jsonwebtoken": "9.0.3",
+  "pg": "8.16.3",
+  "sharp": "0.35.5"
+ }
 }

@@ -172,7 +172,7 @@ Antarmuka Vue menyediakan:
 - `npm run start:local`: aplikasi Vue dan `/api` tersaji di `http://127.0.0.1:3000`; `/api/health` mengembalikan status `ok` dengan database `connected`; katalog tampil dari data API.
 
 Kendala yang ditemui dan perbaikannya:
-- `npm run build` dan `npm run start:local` belum ada di `package.json` root, sehingga ditambahkan.
+- Script `build` dan `start:local` tersedia di `package.json` root untuk menjalankan aplikasi dalam mode production.
 - `EADDRINUSE` pada port 3000 karena backend `npm run dev` masih berjalan. Proses dihentikan sebelum menjalankan `start:local`.
 
 ### Batas saat ini
@@ -184,7 +184,7 @@ Kendala yang ditemui dan perbaikannya:
 - Belum ada idempotency key untuk permintaan yang terputus; periksa daftar pesanan sebelum mengirim ulang.
 - Belum ada pembaruan realtime.
 - Penghematan biaya penjual belum dapat dihitung dari nilai normal makanan.
-- Pengujian konkurensi lintas koneksi PostgreSQL dan deployment (hosting, HTTPS) belum dilakukan; dijadwalkan pada minggu 12.
+- Pengujian deployment lokal telah lulus 10 pemeriksaan melalui `npm run deploy:test`. Deployment cloud pada hosting dan HTTPS serta pengujian konkurensi lintas koneksi PostgreSQL masih belum dilakukan.
 
 ## Git
 
